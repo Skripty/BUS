@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101923" />
+    <meta name="description" content="Carte interactive 2D du réseau Filibus à Chartres." />
+    <title>Filibus Live — Chartres</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Filibus Live accueil">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span class="brand-copy"><strong>FILIBUS<span>LIVE</span></strong><small>CHARTRES MÉTROPOLE</small></span>
+        </a>
+        <div class="topbar-center"><span class="live-dot"></span><span id="header-status">Initialisation de la carte…</span></div>
+        <div class="topbar-right"><span id="clock">--:--:--</span><button id="refresh-button" class="icon-button" title="Actualiser les données" aria-label="Actualiser les données">↻</button></div>
+      </header>
+
+      <main class="workspace">
+        <aside class="sidebar">
+          <div class="sidebar-heading">
+            <div><p class="eyebrow">RÉSEAU EN DIRECT</p><h1>Les bus de Chartres</h1></div>
+            <span class="network-pill"><i></i> FILIBUS</span>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card"><span class="stat-icon">▣</span><strong id="stat-buses">—</strong><small>BUS AFFICHÉS</small></div>
+            <div class="stat-card"><span class="stat-icon">⌁</span><strong id="stat-lines">—</strong><small>LIGNES ACTIVES</small></div>
+          </div>
+
+          <section class="panel-section">
+            <div class="section-title"><h2>Affichage</h2><button id="reset-view" class="text-button">Recentrer</button></div>
+            <label class="search-box"><span>⌕</span><input id="route-search" type="search" placeholder="Rechercher une ligne ou destination" autocomplete="off" /></label>
+            <div class="filter-row">
+              <button class="filter-chip active" data-filter="all">Toutes</button>
+              <button class="filter-chip" data-filter="gps">GPS réel</button>
+              <button class="filter-chip" data-filter="estimated">Estimées</button>
+            </div>
+            <div id="route-list" class="route-list"><div class="skeleton-row"></div><div class="skeleton-row"></div><div class="skeleton-row"></div></div>
+          </section>
+
+          <section class="panel-section detail-section">
+            <div class="section-title"><h2>Informations</h2><span class="soft-label">SOURCES</span></div>
+            <div class="source-row"><span class="source-icon gps-icon">⌖</span><div><strong>Positions GPS</strong><small id="gps-source-status">En attente du flux temps réel</small></div><span class="source-state" id="gps-state"></span></div>
+            <div class="source-row"><span class="source-icon schedule-icon">◷</span><div><strong>Horaires théoriques</strong><small id="schedule-source-status">Chargement du GTFS Filibus</small></div><span class="source-state ok"></span></div>
+            <p class="legend-note"><span class="legend-dot gps"></span> GPS réel <span class="legend-dot estimated"></span> Position estimée</p>
+          </section>
+
+          <div class="sidebar-footer"><span class="footer-dot"></span><span id="last-update">En attente des données</span><a href="https://transport.data.gouv.fr/datasets/reseau-filibus" target="_blank" rel="noreferrer">Données ouvertes ↗</a></div>
+        </aside>
+
+        <section class="map-stage" aria-label="Carte 2D interactive des bus Filibus">
+          <div id="map"></div>
+          <div class="map-top-controls">
+            <button id="toggle-stops" class="map-tool active"><span>◎</span> Arrêts</button>
+            <button id="toggle-routes" class="map-tool active"><span>⌁</span> Lignes</button>
+          </div>
+          <div class="map-bottom-left"><div class="map-attribution">© OpenStreetMap · OpenFreeMap · Filibus / Licence Ouverte 2.0</div></div>
+          <div class="map-bottom-right"><div class="map-scale-note">CHARTRES · FRANCE</div></div>
+          <div id="bus-card" class="bus-card hidden"></div>
+          <div id="toast" class="toast hidden"></div>
+          <div id="demo-banner" class="demo-banner hidden"><span>APERÇU</span> Données de démonstration — positions fictives, pas de suivi réel.</div>
+          <div id="loading-overlay" class="loading-overlay"><div class="loader"></div><strong>Préparation du réseau Filibus</strong><small>Chargement de la carte et des horaires…</small></div>
+        </section>
+      </main>
+    </div>
+    <script>window.FILIBUS_API_BASE = window.FILIBUS_API_BASE || '/api';</script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+name = "filibus-3d-api"
+main = "worker/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
